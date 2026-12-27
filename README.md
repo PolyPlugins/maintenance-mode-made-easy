@@ -21,17 +21,15 @@ Easily manage your site’s maintenance mode with **Maintenance Mode Made Easy**
 
 - Start / End Date & Time
 - Add EDD check
-- Add preview button in backend
 - Pull Yoast title and description and append "Under Maintenance" to it
 - Design and build additional templates
 - Add a builder
-- Redesign of settings page
 
 ## GDPR
 
 > **Disclaimer**: We are not lawyers and always recommend doing your own compliance research into third-party plugins, libraries, etc., as we've seen other maintenance plugins not be in compliance with these regulations.
 
-This plugin uses **Bootstrap**, **Bootstrap Icons**, and **Select2** third-party libraries. These libraries are loaded locally to be compliant with data protection regulations.
+This plugin uses **Bootstrap**, **Bootstrap Icons**, and the **Inter** font. These libraries are loaded locally to be compliant with data protection regulations.
 
 This plugin has the capability to use **Google Analytics** and **Matomo**. If you enable this option, please ensure you are in compliance with data processing regulations. We currently have checks for the [Complianz](https://wordpress.org/plugins/complianz-gdpr/) "cmplz_statistics" cookie before tracking, but if you do not use Complianz, you will need to build your own integration. You can also submit a [feature request](https://www.polyplugins.com/contact/) for the compliance plugin you use, and we'll look into integrating it.
 
@@ -61,6 +59,9 @@ This plugin collects and stores certain data on your server to ensure proper fun
 4. Click the **Maintenance Mode** item in the admin bar to configure the plugin
 
 ## Changelog
+
+### 1.1.0
+* Added: Preview button in settings
 
 ### 1.0.9
 * Updated: Tested up to

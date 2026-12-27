@@ -2,7 +2,7 @@
 Contributors: polyplugins
 Tags: maintenance, maintenance mode, maintenance page, under construction, woocommerce
 Tested up to: 7.0
-Stable tag: 1.0.9
+Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -32,18 +32,16 @@ Easily manage your site’s maintenance mode with Maintenance Mode Made Easy, a 
 
 * Start / End Date & Time
 * Add EDD check
-* Add preview button in backend
 * Pull Yoast title and desc and append Under Maintenance to it
 * Design and build additional templates
 * Add a builder
-* Redesign of settings page
 
 
 ## GDPR
 
 We are not lawyers and always recommend doing your own compliance research into third party plugins, libraries, ect, as we've seen other maintenance plugins not be in compliance with these regulations.
 
-This plugin uses Bootstrap, Bootstrap Icons, and Select2 3rd party libraries. These libraries are loaded locally to be compliant with data protection regulations.
+This plugin uses Bootstrap, Bootstrap Icons, and the Inter font. These libraries are loaded locally to be compliant with data protection regulations.
 
 This plugin has the capability to use Google Analytics and Matomo. If you enable this option, please make sure you are in compliance with data processing regulations. We currently have checks for the [Complianz](https://wordpress.org/plugins/complianz-gdpr/) "cmplz_statistics" cookie before tracking, but if you do not use Complianz you will need to build your own integration out. You can also put in a [feature request](https://www.polyplugins.com/contact/) for the compliance plugin you use, and we'll look into integrating it.
 
@@ -77,6 +75,9 @@ This plugin collects and stores certain data on your server to ensure proper fun
 
 
 == Changelog ==
+
+= 1.1.0 =
+* Added: Preview button in settings
 
 = 1.0.9 =
 * Updated: Tested up to

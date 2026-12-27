@@ -13,9 +13,9 @@ if (!defined('ABSPATH')) die;
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo esc_html(get_bloginfo('name')); ?></title>
     <meta name="description" content="<?php echo esc_html(get_bloginfo('description')); ?>" />
-    <link href="<?php echo esc_url($this->plugin_dir_url . '/css/frontend/maintenance.css'); ?>" rel="stylesheet">
-    <link href="<?php echo esc_url($this->plugin_dir_url . '/css/bootstrap.min.css'); ?>" rel="stylesheet">
-    <link href="<?php echo esc_url($this->plugin_dir_url . '/css/bootstrap-icons.min.css'); ?>" rel="stylesheet">
+    <link href="<?php echo esc_url(plugins_url('/assets/css/frontend/maintenance.css', $this->plugin)); ?>" rel="stylesheet">
+    <link href="<?php echo esc_url(plugins_url('/assets/css/frontend/bootstrap.min.css', $this->plugin)); ?>" rel="stylesheet">
+    <link href="<?php echo esc_url(plugins_url('/assets/css/frontend/bootstrap-icons.min.css', $this->plugin)); ?>" rel="stylesheet">
 
     <?php include plugin_dir_path($this->plugin) . "/template-parts/head.php"; ?>
 
@@ -95,6 +95,6 @@ if (!defined('ABSPATH')) die;
       <?php endif; ?>
     </div>
 
-    <script src="<?php echo esc_html($this->plugin_dir_url . '/js/bootstrap.min.js'); ?>"></script>
+    <script src="<?php echo esc_url(plugins_url('/assets/js/frontend/bootstrap.min.js', $this->plugin)); ?>"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Maintenance Mode Made Easy
  * Description: A lightweight plugin to display a maintenance mode message for visitors.
- * Version: 1.0.9
+ * Version: 1.1.0
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: Poly Plugins
@@ -41,21 +41,13 @@ class Maintenance_Mode_Made_Easy
 	private $version;
   
   /**
-   * The URL to the plugin directory.
-	 *
-   * @var string $plugin_dir_url URL to the plugin directory.
-	 */
-  private $plugin_dir_url;
-  
-  /**
    * __construct
    *
    * @return void
    */
   public function __construct() {
-    $this->plugin         = __FILE__;
-    $this->version        = $this->get_plugin_version();
-    $this->plugin_dir_url = untrailingslashit(plugin_dir_url($this->plugin));
+    $this->plugin  = __FILE__;
+    $this->version = $this->get_plugin_version();
   }
   
   /**
@@ -73,7 +65,7 @@ class Maintenance_Mode_Made_Easy
    * @return void
    */
   public function load_dependencies() {
-    $dependency_loader = new Dependency_Loader($this->plugin, $this->version, $this->plugin_dir_url);
+    $dependency_loader = new Dependency_Loader($this->plugin, $this->version);
     $dependency_loader->init();
   }
  

@@ -21,21 +21,13 @@ class UI {
 	private $version;
 
   /**
-   * The URL to the plugin directory.
-   *
-   * @var string $plugin_dir_url URL to the plugin directory.
-   */
-	private $plugin_dir_url;
-  
-  /**
    * __construct
    *
    * @return void
    */
-  public function __construct($plugin, $version, $plugin_dir_url) {
-    $this->plugin         = $plugin;
-    $this->version        = $version;
-    $this->plugin_dir_url = $plugin_dir_url;
+  public function __construct($plugin, $version) {
+    $this->plugin  = $plugin;
+    $this->version = $version;
   }
   
   /**
@@ -45,6 +37,7 @@ class UI {
    */
   public function init() {
     add_action('init', array($this, 'maintenance_mode_check'));
+    add_action('wp', array($this, 'maybe_show_preview'), 0, 1);
 
     if (!Utils::is_maintenance_enabled()) {
       return;
@@ -79,6 +72,31 @@ class UI {
         exit();
       }
     }
+  }
+
+  /**
+   * Show the maintenance page for a backend preview request.
+   *
+   * @return void
+   */
+  public function maybe_show_preview()
+  {
+    if (!isset($_GET['mmme_preview'])) {
+      return;
+    }
+
+    if (!Utils::can_bypass_maintenance()) {
+      return;
+    }
+
+    $nonce = isset($_GET['_wpnonce']) ? sanitize_text_field(wp_unslash($_GET['_wpnonce'])) : '';
+
+    if (!wp_verify_nonce($nonce, 'mmme_preview')) {
+      return;
+    }
+
+    $this->show_maintenance_mode();
+    exit();
   }
 
   /**

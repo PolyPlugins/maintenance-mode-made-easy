@@ -20,23 +20,15 @@ class Frontend_Loader {
 	 * @var   string $version The current version of this plugin.
 	 */
 	private $version;
-
-  /**
-   * The URL to the plugin directory.
-   *
-   * @var string $plugin_dir_url URL to the plugin directory.
-   */
-	private $plugin_dir_url;
   
   /**
    * __construct
    *
    * @return void
    */
-  public function __construct($plugin, $version, $plugin_dir_url) {
-    $this->plugin         = $plugin;
-    $this->version        = $version;
-    $this->plugin_dir_url = $plugin_dir_url;
+  public function __construct($plugin, $version) {
+    $this->plugin  = $plugin;
+    $this->version = $version;
   }
   
   /**
@@ -68,7 +60,7 @@ class Frontend_Loader {
    * @return void
    */
   public function load_ui() {
-    $gui = new UI($this->plugin, $this->version, $this->plugin_dir_url);
+    $gui = new UI($this->plugin, $this->version);
     $gui->init();
   }
 
