@@ -69,7 +69,9 @@ This plugin collects and stores certain data on your server to ensure proper fun
 
 = 1.1.0 =
 * Added: Preview button in settings
-* Added: EDD checkout block during maintenance
+* Added: Support for [WP Consent API](https://wordpress.org/plugins/wp-consent-api/)
+* Added: Settings for blocking various APIs
+* Added: Setting to block EDD checkout during maintenance
 
 = 1.0.9 =
 * Updated: Tested up to
