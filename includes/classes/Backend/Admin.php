@@ -42,6 +42,7 @@ class Admin {
 		add_action('admin_menu', array($this, 'add_admin_menu'));
 		add_action('admin_init', array($this, 'settings_init'));
     add_filter('plugin_action_links_' . plugin_basename($this->plugin), array($this, 'plugin_action_links'));
+    add_filter('plugin_row_meta', array($this, 'plugin_meta_links'), 10, 2);
   }
 
   /**
@@ -115,6 +116,21 @@ class Admin {
     $settings_link = '<a class="mmme-plugin-settings" href="' . esc_url($settings_url) . '">' . esc_html__('Settings', 'maintenance-mode-made-easy') . '</a>';
 
     array_unshift($links, $settings_link);
+
+    return $links;
+  }
+
+  /**
+   * Add a Support link on the Plugins screen.
+   *
+   * @param  array  $links            Plugin meta links.
+   * @param  string $plugin_base_name Plugin basename.
+   * @return array
+   */
+  public function plugin_meta_links($links, $plugin_base_name) {
+    if ($plugin_base_name === plugin_basename($this->plugin)) {
+      $links[] = '<a class="mmme-plugin-support" href="' . esc_url('https://wordpress.org/support/plugin/maintenance-mode-made-easy/') . '" target="_blank">' . esc_html__('Support', 'maintenance-mode-made-easy') . '</a>';
+    }
 
     return $links;
   }

@@ -1063,6 +1063,13 @@ button.mmme-support__star:focus {
 .plugins .mmme-plugin-settings,
 .plugins .mmme-plugin-settings:hover,
 .plugins .mmme-plugin-settings:focus {
-  color: orange;
+  color: #F57E1F;
+  font-weight: 700;
+}
+
+.plugins .mmme-plugin-support,
+.plugins .mmme-plugin-support:hover,
+.plugins .mmme-plugin-support:focus {
+  color: #47bea4;
   font-weight: 700;
 }
