@@ -3,11 +3,11 @@
 use PolyPlugins\Maintenance_Mode_Made_Easy\Utils;
 
 if (!defined('ABSPATH')) die;
-$color                    = Utils::get_option('color');
-$background_color         = Utils::get_option('background_color');
+$color                    = Utils::get_safe_hex_color(Utils::get_option('color'), '#ffffff');
+$background_color         = Utils::get_safe_hex_color(Utils::get_option('background_color'), '#000000');
 $background_color_opacity = Utils::get_option('background_color_opacity');
 $background_color_rgba    = Utils::hex_to_rgba($background_color, $background_color_opacity);
-$background_image         = Utils::get_option('background_image');
+$background_image         = Utils::get_safe_css_url(Utils::get_option('background_image'));
 $statistics_consent       = isset($_COOKIE['cmplz_statistics']) ? sanitize_text_field(wp_unslash($_COOKIE['cmplz_statistics'])) : '';
 $analytics                = Utils::get_option('analytics');
 $ga_tracking_id           = Utils::get_option('ga_tracking_id');
@@ -50,9 +50,9 @@ $gdpr_bypass              = Utils::get_option('gdpr_bypass');
 
 <style>
   body {
-    color: <?php echo $color ? esc_html($color) : '#ffffff'; ?>;
-    background-color: <?php echo esc_html($background_color_rgba); ?>;
-    background-image: linear-gradient(<?php echo esc_html($background_color_rgba); ?>, <?php echo esc_html($background_color_rgba); ?>), url('<?php echo $background_image ? esc_url($background_image) : ''; ?>');
+    color: <?php echo $color; ?>;
+    background-color: <?php echo $background_color_rgba; ?>;
+    background-image: linear-gradient(<?php echo $background_color_rgba; ?>, <?php echo $background_color_rgba; ?>), url('<?php echo $background_image; ?>');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;

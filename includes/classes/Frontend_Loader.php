@@ -5,6 +5,8 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy;
 use PolyPlugins\Maintenance_Mode_Made_Easy\Frontend\Enqueue;
 use PolyPlugins\Maintenance_Mode_Made_Easy\Frontend\UI;
 
+if (!defined('ABSPATH')) exit;
+
 class Frontend_Loader {
 
   /**

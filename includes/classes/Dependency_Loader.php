@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Maintenance_Mode_Made_Easy;
 
+if (!defined('ABSPATH')) exit;
+
 class Dependency_Loader {
 
   /**

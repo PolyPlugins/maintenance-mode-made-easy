@@ -4,6 +4,8 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy\Frontend;
 
 use PolyPlugins\Maintenance_Mode_Made_Easy\Utils;
 
+if (!defined('ABSPATH')) exit;
+
 class Enqueue {
 
   /**

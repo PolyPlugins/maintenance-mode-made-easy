@@ -5,6 +5,8 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy;
 use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Admin;
 use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Enqueue;
 
+if (!defined('ABSPATH')) exit;
+
 class Backend_Loader {
 
   /**

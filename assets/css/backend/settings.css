@@ -344,6 +344,7 @@ body.settings_page_maintenance-mode-made-easy .error:not(.settings-error) {
 .mmme-settings input[type="url"],
 .mmme-settings input[type="tel"],
 .mmme-settings input[type="number"],
+.mmme-settings textarea,
 .mmme-settings select {
   width: 100%;
   max-width: 100%;
@@ -368,6 +369,7 @@ body.settings_page_maintenance-mode-made-easy .error:not(.settings-error) {
 .mmme-settings input[type="url"]:focus,
 .mmme-settings input[type="tel"]:focus,
 .mmme-settings input[type="number"]:focus,
+.mmme-settings textarea:focus,
 .mmme-settings select:focus {
   border-color: #47bea4;
   box-shadow: 0 0 0 1px #47bea4;

@@ -4,6 +4,8 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy\Backend;
 
 use PolyPlugins\Maintenance_Mode_Made_Easy\Utils;
 
+if (!defined('ABSPATH')) exit;
+
 class Admin {
 
   /**
@@ -188,6 +190,8 @@ class Admin {
     $analytics = Utils::get_option('analytics') ? Utils::get_option('analytics') : 'disabled';
     $roles     = wp_roles()->get_names();
     $selected_roles = Utils::get_option('bypass_roles') ?: array();
+    $bypass_pages = Utils::get_option('bypass_pages');
+    $bypass_pages = is_array($bypass_pages) ? $bypass_pages : array();
     $background_image = Utils::get_option('background_image');
     $opacity = Utils::get_option('background_color_opacity');
     $complianz_missing = !class_exists('COMPLIANZ');
@@ -209,7 +213,7 @@ class Admin {
               <div class="mmme-settings__heading">
                 <div class="mmme-settings__heading-text">
                   <h1 class="mmme-settings__title" id="mmme-active-title"><?php esc_html_e('General', 'maintenance-mode-made-easy'); ?></h1>
-                  <p class="mmme-settings__summary" id="mmme-active-summary"><?php esc_html_e('Turn maintenance mode on and choose who can bypass it.', 'maintenance-mode-made-easy'); ?></p>
+                  <p class="mmme-settings__summary" id="mmme-active-summary"><?php esc_html_e('Turn maintenance mode on or off.', 'maintenance-mode-made-easy'); ?></p>
                 </div>
                 <div class="mmme-settings__actions">
                   <a class="mmme-preview" href="<?php echo esc_url($preview_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Preview', 'maintenance-mode-made-easy'); ?></a>
@@ -220,13 +224,17 @@ class Admin {
             <div class="mmme-settings__body">
               <nav class="mmme-nav" aria-label="<?php esc_attr_e('Settings sections', 'maintenance-mode-made-easy'); ?>">
                 <div class="mmme-nav__list" role="tablist">
-                  <button type="button" class="mmme-nav__tab is-active" id="mmme-tab-general" role="tab" data-tab="#mmme-panel-general" data-description="<?php esc_attr_e('Turn maintenance mode on and choose who can bypass it.', 'maintenance-mode-made-easy'); ?>" aria-controls="mmme-panel-general" aria-selected="true">
+                  <button type="button" class="mmme-nav__tab is-active" id="mmme-tab-general" role="tab" data-tab="#mmme-panel-general" data-description="<?php esc_attr_e('Turn maintenance mode on or off.', 'maintenance-mode-made-easy'); ?>" aria-controls="mmme-panel-general" aria-selected="true">
                     <span class="dashicons dashicons-admin-settings" aria-hidden="true"></span>
                     <span class="mmme-nav__label"><?php esc_html_e('General', 'maintenance-mode-made-easy'); ?></span>
                   </button>
                   <button type="button" class="mmme-nav__tab" id="mmme-tab-design" role="tab" data-tab="#mmme-panel-design" data-description="<?php esc_attr_e('Set the maintenance page template, text, and colors.', 'maintenance-mode-made-easy'); ?>" aria-controls="mmme-panel-design" aria-selected="false">
                     <span class="dashicons dashicons-art" aria-hidden="true"></span>
                     <span class="mmme-nav__label"><?php esc_html_e('Design', 'maintenance-mode-made-easy'); ?></span>
+                  </button>
+                  <button type="button" class="mmme-nav__tab" id="mmme-tab-bypass" role="tab" data-tab="#mmme-panel-bypass" data-description="<?php esc_attr_e('Choose who can bypass maintenance mode and which pages stay public.', 'maintenance-mode-made-easy'); ?>" aria-controls="mmme-panel-bypass" aria-selected="false">
+                    <span class="dashicons dashicons-unlock" aria-hidden="true"></span>
+                    <span class="mmme-nav__label"><?php esc_html_e('Bypass', 'maintenance-mode-made-easy'); ?></span>
                   </button>
                   <button type="button" class="mmme-nav__tab" id="mmme-tab-analytics" role="tab" data-tab="#mmme-panel-analytics" data-description="<?php esc_attr_e('Track visits to the maintenance page.', 'maintenance-mode-made-easy'); ?>" aria-controls="mmme-panel-analytics" aria-selected="false">
                     <span class="dashicons dashicons-chart-pie" aria-hidden="true"></span>
@@ -251,24 +259,16 @@ class Admin {
                   <div class="mmme-general__settings">
                     <?php $this->render_toggle_card('enabled', 'maintenance_mode_settings_polyplugins[enabled]', __('Enabled', 'maintenance-mode-made-easy'), Utils::get_option('enabled'), __('Turn maintenance mode on or off.', 'maintenance-mode-made-easy')); ?>
                     <?php $this->render_toggle_card('temporary_header', 'maintenance_mode_settings_polyplugins[temporary_header]', __('Send 503 Header', 'maintenance-mode-made-easy'), Utils::get_option('temporary_header'), __('Provide 503 header to show search engines the site is temporarily down?', 'maintenance-mode-made-easy')); ?>
+                    <?php $this->render_toggle_card('block_rest_api', 'maintenance_mode_settings_polyplugins[block_rest_api]', __('Block REST API', 'maintenance-mode-made-easy'), Utils::get_option('block_rest_api'), __('Return a 503 for REST API requests while maintenance mode is on.', 'maintenance-mode-made-easy')); ?>
+                    <?php $this->render_toggle_card('block_xmlrpc', 'maintenance_mode_settings_polyplugins[block_xmlrpc]', __('Block XML-RPC', 'maintenance-mode-made-easy'), Utils::get_option('block_xmlrpc'), __('Return a 503 for XML-RPC requests while maintenance mode is on.', 'maintenance-mode-made-easy')); ?>
+                    <?php if (Utils::is_yoast_active()) : ?>
+                      <?php $this->render_toggle_card('block_yoast_sitemaps', 'maintenance_mode_settings_polyplugins[block_yoast_sitemaps]', __('Block Yoast Sitemaps', 'maintenance-mode-made-easy'), Utils::get_option('block_yoast_sitemaps'), __('Return a 503 for Yoast sitemap requests while maintenance mode is on.', 'maintenance-mode-made-easy')); ?>
+                    <?php endif; ?>
                     <article class="mmme-general__card">
                       <h3 class="mmme-general__card-title"><?php esc_html_e('Retry After Header', 'maintenance-mode-made-easy'); ?></h3>
                       <input type="number" name="maintenance_mode_settings_polyplugins[retry_header]" id="retry_header" step="60" value="<?php echo esc_attr(Utils::get_option('retry_header')); ?>" />
-                      <p class="mmme-general__help"><?php esc_html_e('Provide a Retry After header in seconds.', 'maintenance-mode-made-easy'); ?></p>
+                      <p class="mmme-general__help"><?php esc_html_e('Provide a Retry After header in seconds. This is only used for 503 requests.', 'maintenance-mode-made-easy'); ?></p>
                       <p class="mmme-general__help"><?php esc_html_e('If you believe your site will be in maintenance longer than 3600 seconds (1 hour) then adjust that here.', 'maintenance-mode-made-easy'); ?></p>
-                    </article>
-                    <article class="mmme-general__card">
-                      <h3 class="mmme-general__card-title"><?php esc_html_e('Bypass Roles', 'maintenance-mode-made-easy'); ?></h3>
-                      <select id="bypass_roles" name="maintenance_mode_settings_polyplugins[bypass_roles][]" multiple="multiple">
-                        <?php foreach ($roles as $role_key => $role_name) :
-                          if ($role_key == 'administrator') continue;
-                          ?>
-                          <option value="<?php echo esc_attr($role_key); ?>" <?php echo in_array($role_key, $selected_roles) ? 'selected' : ''; ?>>
-                            <?php echo esc_html($role_name); ?>
-                          </option>
-                        <?php endforeach; ?>
-                      </select>
-                      <p class="mmme-general__help"><?php esc_html_e('Administrator is always bypassed. Hold Ctrl or Command to select more than one role.', 'maintenance-mode-made-easy'); ?></p>
                     </article>
                   </div>
                 </section>
@@ -334,6 +334,28 @@ class Admin {
                         </div>
                         <input type="hidden" id="background_image" name="maintenance_mode_settings_polyplugins[background_image]" value="<?php echo esc_attr($background_image); ?>" />
                       </div>
+                    </article>
+                  </div>
+                </section>
+                <section id="mmme-panel-bypass" class="mmme-panel" role="tabpanel" aria-labelledby="mmme-active-title" hidden>
+                  <div class="mmme-general__settings">
+                    <article class="mmme-general__card">
+                      <h3 class="mmme-general__card-title"><?php esc_html_e('Roles', 'maintenance-mode-made-easy'); ?></h3>
+                      <select id="bypass_roles" name="maintenance_mode_settings_polyplugins[bypass_roles][]" multiple="multiple">
+                        <?php foreach ($roles as $role_key => $role_name) :
+                          if ($role_key == 'administrator') continue;
+                          ?>
+                          <option value="<?php echo esc_attr($role_key); ?>" <?php echo in_array($role_key, $selected_roles) ? 'selected' : ''; ?>>
+                            <?php echo esc_html($role_name); ?>
+                          </option>
+                        <?php endforeach; ?>
+                      </select>
+                      <p class="mmme-general__help"><?php esc_html_e('Administrator is always bypassed. Hold Ctrl or Command to select more than one role.', 'maintenance-mode-made-easy'); ?></p>
+                    </article>
+                    <article class="mmme-general__card">
+                      <h3 class="mmme-general__card-title"><?php esc_html_e('Pages', 'maintenance-mode-made-easy'); ?></h3>
+                      <textarea name="maintenance_mode_settings_polyplugins[bypass_pages]" id="bypass_pages" rows="6"><?php echo esc_textarea(implode("\n", $bypass_pages)); ?></textarea>
+                      <p class="mmme-general__help"><?php esc_html_e('Add one page slug per line to exclude that page from maintenance mode.', 'maintenance-mode-made-easy'); ?></p>
                     </article>
                   </div>
                 </section>
@@ -655,12 +677,38 @@ class Admin {
       $sanitary_values['temporary_header'] = false;
     }
 
+    if (isset($input['block_rest_api']) && $input['block_rest_api']) {
+      $sanitary_values['block_rest_api'] = $input['block_rest_api'] === 'on' ? true : false;
+    } else {
+      $sanitary_values['block_rest_api'] = false;
+    }
+
+    if (isset($input['block_xmlrpc']) && $input['block_xmlrpc']) {
+      $sanitary_values['block_xmlrpc'] = $input['block_xmlrpc'] === 'on' ? true : false;
+    } else {
+      $sanitary_values['block_xmlrpc'] = false;
+    }
+
+    if (Utils::is_yoast_active()) {
+      if (isset($input['block_yoast_sitemaps']) && $input['block_yoast_sitemaps']) {
+        $sanitary_values['block_yoast_sitemaps'] = $input['block_yoast_sitemaps'] === 'on' ? true : false;
+      } else {
+        $sanitary_values['block_yoast_sitemaps'] = false;
+      }
+    } elseif (Utils::get_option('block_yoast_sitemaps')) {
+      // Keep the saved value if Yoast is inactive and the toggle is hidden.
+      $sanitary_values['block_yoast_sitemaps'] = true;
+    } else {
+      $sanitary_values['block_yoast_sitemaps'] = false;
+    }
+
     if (isset($input['retry_header']) && is_numeric($input['retry_header'])) {
 			$sanitary_values['retry_header'] = sanitize_text_field($input['retry_header']);
 		}
 
     if (isset($input['template']) && $input['template']) {
-			$sanitary_values['template'] = sanitize_text_field($input['template']);
+			$template = sanitize_text_field($input['template']);
+			$sanitary_values['template'] = in_array($template, Utils::get_allowed_templates(), true) ? $template : 'default';
 		} else {
 			$sanitary_values['template'] = 'default';
 		}
@@ -674,15 +722,28 @@ class Admin {
 		}
 
     if (isset($input['color']) && $input['color']) {
-			$sanitary_values['color'] = sanitize_text_field($input['color']);
+			$color = sanitize_hex_color($input['color']);
+			if ($color) {
+				$sanitary_values['color'] = $color;
+			}
 		}
 
     if (isset($input['background_color']) && $input['background_color']) {
-			$sanitary_values['background_color'] = sanitize_text_field($input['background_color']);
+			$background_color = sanitize_hex_color($input['background_color']);
+			if ($background_color) {
+				$sanitary_values['background_color'] = $background_color;
+			}
 		}
 
     if (isset($input['background_color_opacity']) && is_numeric($input['background_color_opacity'])) {
-			$sanitary_values['background_color_opacity'] = sanitize_text_field($input['background_color_opacity']);
+			$opacity = (int) $input['background_color_opacity'];
+			if ($opacity < 0) {
+				$opacity = 0;
+			}
+			if ($opacity > 100) {
+				$opacity = 100;
+			}
+			$sanitary_values['background_color_opacity'] = (string) $opacity;
 		}
 
     if (isset($input['background_image']) && $input['background_image']) {
@@ -754,6 +815,24 @@ class Admin {
       $sanitary_values['bypass_roles'] = $roles;
     } else {
       $sanitary_values['bypass_roles'] = array('administrator');
+    }
+
+    $sanitary_values['bypass_pages'] = array();
+
+    if (isset($input['bypass_pages'])) {
+      $page_slugs = $input['bypass_pages'];
+
+      if (!is_array($page_slugs)) {
+        $page_slugs = preg_split('/\r\n|\r|\n/', $page_slugs);
+      }
+
+      foreach ($page_slugs as $page_slug) {
+        $page_slug = sanitize_title($page_slug);
+
+        if ($page_slug && !in_array($page_slug, $sanitary_values['bypass_pages'], true)) {
+          $sanitary_values['bypass_pages'][] = $page_slug;
+        }
+      }
     }
 
     return $sanitary_values;

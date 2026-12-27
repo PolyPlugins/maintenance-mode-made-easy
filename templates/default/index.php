@@ -22,12 +22,12 @@ if (!defined('ABSPATH')) die;
     <style>
       /* Dynamic color styles - these need to stay here because they use PHP variables */
       <?php
-      $color = Utils::get_option('color');
+      $color = Utils::get_safe_hex_color(Utils::get_option('color'), '#ffffff');
       ?>
       /* Apply text color to links */
       .social-icons a,
       .footer-content a {
-        color: <?php echo esc_html($color); ?>;
+        color: <?php echo $color; ?>;
       }
     </style>
   </head>

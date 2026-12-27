@@ -1,7 +1,7 @@
 === Maintenance Mode Made Easy ===
 Contributors: polyplugins
 Tags: maintenance, maintenance mode, maintenance page, under construction, woocommerce
-Tested up to: 7.0
+Tested up to: 7.2
 Stable tag: 1.1.0
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -23,18 +23,9 @@ Easily manage your site’s maintenance mode with Maintenance Mode Made Easy, a 
 * Add social icons with links to your social media pages.
 * Select additional roles that can bypass maintenance mode.
 * Track maintenance page visits seamlessly with built-in Google Analytics & Matomo integration, which also checks for the [Complianz](https://wordpress.org/plugins/complianz-gdpr/) "cmplz_statistics" cookie before tracking.
-* Blocks new WooCommerce orders during maintenance mode to prevent additional orders from being processed via AJAX.
+* Blocks new **WooCommerce** or **Easy Digital Downloads** during maintenance mode to prevent additional orders from being processed via AJAX.
 * Build your own from the ground up maintenance page by creating a new maintenance.php in your active theme folder and selecting the "Custom" template in the settings.
 * If Privacy Policy is defined in /wp-admin/options-privacy.php it will allow users to access this page when the site is in maintenance mode.
-
-
-## Roadmap
-
-* Start / End Date & Time
-* Add EDD check
-* Pull Yoast title and desc and append Under Maintenance to it
-* Design and build additional templates
-* Add a builder
 
 
 ## GDPR
@@ -78,6 +69,7 @@ This plugin collects and stores certain data on your server to ensure proper fun
 
 = 1.1.0 =
 * Added: Preview button in settings
+* Added: EDD checkout block during maintenance
 
 = 1.0.9 =
 * Updated: Tested up to

@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Maintenance_Mode_Made_Easy;
 
+if (!defined('ABSPATH')) exit;
+
 class Utils {
     
   /**
@@ -14,6 +16,22 @@ class Utils {
     $maintenance_mode_status = self::get_option('enabled') ? self::get_option('enabled') : false;
 
     return $maintenance_mode_status;
+  }
+
+  /**
+   * Check if Yoast SEO is active.
+   *
+   * @return bool
+   */
+  public static function is_yoast_active()
+  {
+    if (defined('WPSEO_VERSION')) {
+      return true;
+    }
+
+    $active_plugins = (array) get_option('active_plugins', array());
+
+    return in_array('wordpress-seo/wp-seo.php', $active_plugins, true);
   }
 
   /**
@@ -96,6 +114,28 @@ class Utils {
     $is_excluded = in_array($url, $excluded_urls) ? true : false;
 
     return $is_excluded;
+  }
+
+  /**
+   * Check if the current page slug is excluded from maintenance mode.
+   *
+   * @return bool
+   */
+  public static function is_excluded_page()
+  {
+    $excluded_pages = self::get_option('bypass_pages');
+
+    if (!is_array($excluded_pages) || empty($excluded_pages)) {
+      return false;
+    }
+
+    $current_post = get_post();
+
+    if (!$current_post || 'page' !== $current_post->post_type || empty($current_post->post_name)) {
+      return false;
+    }
+
+    return in_array($current_post->post_name, $excluded_pages, true);
   }
 
   /**
@@ -194,11 +234,15 @@ class Utils {
    *
    * @param  mixed $hex
    * @param  mixed $alpha
-   * @return void
+   * @return string
    */
   public static function hex_to_rgba($hex, $alpha = null) {
-    // Remove the '#' if present
+    $hex = self::get_safe_hex_color($hex, '#000000');
     $hex = ltrim($hex, '#');
+
+    if (3 === strlen($hex)) {
+      $hex = substr($hex, 0, 1) . substr($hex, 0, 1) . substr($hex, 1, 1) . substr($hex, 1, 1) . substr($hex, 2, 1) . substr($hex, 2, 1);
+    }
     
     // Get the red, green, and blue values
     $r = hexdec(substr($hex, 0, 2));
@@ -207,14 +251,134 @@ class Utils {
 
     // If alpha is provided, return rgba format, otherwise return rgb
     if ($alpha !== null) {
+      $alpha = is_numeric($alpha) ? (float) $alpha : 0;
+
       if ($alpha > 1) {
         $alpha = $alpha / 100; // Convert percentage to decimal
       }
 
-      return "rgba($r, $g, $b, $alpha)";
+      if ($alpha < 0) {
+        $alpha = 0;
+      }
+
+      if ($alpha > 1) {
+        $alpha = 1;
+      }
+
+      return 'rgba(' . (int) $r . ', ' . (int) $g . ', ' . (int) $b . ', ' . $alpha . ')';
     } else {
-      return "rgb($r, $g, $b)";
+      return 'rgb(' . (int) $r . ', ' . (int) $g . ', ' . (int) $b . ')';
     }
+  }
+
+  /**
+   * Return a hex color that is safe to print in CSS.
+   *
+   * @param  mixed  $color    The color value to check.
+   * @param  string $fallback Fallback hex color.
+   * @return string
+   */
+  public static function get_safe_hex_color($color, $fallback = '#ffffff') {
+    $safe_color = sanitize_hex_color($color);
+
+    if (!$safe_color) {
+      return $fallback;
+    }
+
+    return $safe_color;
+  }
+
+  /**
+   * Return a URL that is safe to print inside a CSS url() value.
+   *
+   * @param  mixed $url The URL to check.
+   * @return string
+   */
+  public static function get_safe_css_url($url) {
+    $safe_url = esc_url_raw($url, array('http', 'https'));
+
+    if (!$safe_url) {
+      return '';
+    }
+
+    // Reject values that can break out of a CSS url('...') declaration.
+    if (preg_match('/[\'"\(\)\\\\;\{\}\s]/', $safe_url)) {
+      return '';
+    }
+
+    return $safe_url;
+  }
+
+  /**
+   * Get template slugs that may be included.
+   *
+   * @return array
+   */
+  public static function get_allowed_templates() {
+    $template_path = dirname(__DIR__, 2) . '/templates/';
+    $templates     = array('custom');
+
+    if (!is_dir($template_path)) {
+      $templates[] = 'default';
+      return $templates;
+    }
+
+    $items = scandir($template_path);
+
+    foreach ($items as $item) {
+      $item_path = $template_path . $item;
+
+      if (is_dir($item_path) && !in_array($item, array('.', '..'), true) && preg_match('/^[a-z0-9_-]+$/', $item)) {
+        $templates[] = $item;
+      }
+    }
+
+    if (!in_array('default', $templates, true)) {
+      $templates[] = 'default';
+    }
+
+    return $templates;
+  }
+
+  /**
+   * Get a template slug that is safe to include.
+   *
+   * @return string
+   */
+  public static function get_safe_template() {
+    $template = self::get_option('template') ? self::get_option('template') : 'default';
+
+    if (!in_array($template, self::get_allowed_templates(), true)) {
+      return 'default';
+    }
+
+    return $template;
+  }
+
+  /**
+   * Get the index file for an allowlisted plugin template.
+   *
+   * @param  string $template Template slug.
+   * @return string
+   */
+  public static function get_template_index_path($template) {
+    if (!in_array($template, self::get_allowed_templates(), true) || 'custom' === $template) {
+      $template = 'default';
+    }
+
+    $templates_dir = realpath(dirname(__DIR__, 2) . '/templates');
+    $template_file = realpath(dirname(__DIR__, 2) . '/templates/' . $template . '/index.php');
+
+    if (!$templates_dir || !$template_file) {
+      return '';
+    }
+
+    // Reject paths that resolve outside the plugin templates directory.
+    if (0 !== strpos($template_file, $templates_dir . DIRECTORY_SEPARATOR)) {
+      return '';
+    }
+
+    return $template_file;
   }
 
 }
