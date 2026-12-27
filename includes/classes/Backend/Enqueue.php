@@ -61,6 +61,25 @@ class Enqueue {
     }
 
     $this->maybe_enqueue_top_bar();
+    $this->enqueue_dismiss_notices();
+  }
+
+  /**
+   * Enqueue upgrade notice assets
+   *
+   * @return void
+   */
+  private function enqueue_dismiss_notices() {
+    wp_enqueue_style('maintenance-mode-notices', plugins_url('/assets/css/backend/notices.css', $this->plugin), array(), $this->version);
+    wp_enqueue_script('maintenance-mode-dismiss-notices', plugins_url('/assets/js/backend/dismiss-notices.js', $this->plugin), array('jquery'), $this->version, true);
+    wp_localize_script(
+      'maintenance-mode-dismiss-notices',
+      'mmme_dismiss_object',
+      array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce'    => wp_create_nonce('mmme_dismiss_notice_nonce')
+      )
+    );
   }
   
   /**

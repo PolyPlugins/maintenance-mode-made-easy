@@ -67,12 +67,17 @@ body.settings_page_maintenance-mode-made-easy .error:not(.settings-error) {
 .mmme-settings__logo-img,
 .mmme-settings__logo-icon {
   display: block;
-  width: 48px;
-  height: 48px;
+}
+
+.mmme-settings__logo-img {
+  width: 150px;
+  height: auto;
 }
 
 .mmme-settings__logo-icon {
   display: none;
+  width: 48px;
+  height: 48px;
 }
 
 .mmme-settings__heading {
@@ -502,19 +507,6 @@ body.settings_page_maintenance-mode-made-easy .error:not(.settings-error) {
   color: #fff;
 }
 
-.mmme-cta__brand-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
-
-.mmme-cta__logo {
-  display: block;
-  width: 60px;
-  height: auto;
-}
-
 .mmme-cta__title {
   margin: 0 0 8px;
   color: #fff;
@@ -609,6 +601,7 @@ body.settings_page_maintenance-mode-made-easy .error:not(.settings-error) {
   color: #646970;
   font-size: 13px;
   line-height: 1.4;
+  text-align: center;
 }
 
 .mmme-plugins {

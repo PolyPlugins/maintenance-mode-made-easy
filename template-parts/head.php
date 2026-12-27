@@ -50,9 +50,9 @@ $gdpr_bypass              = Utils::get_option('gdpr_bypass');
 
 <style>
   body {
-    color: <?php echo $color; ?>;
-    background-color: <?php echo $background_color_rgba; ?>;
-    background-image: linear-gradient(<?php echo $background_color_rgba; ?>, <?php echo $background_color_rgba; ?>), url('<?php echo $background_image; ?>');
+    color: <?php echo esc_attr($color); ?>;
+    background-color: <?php echo esc_attr($background_color_rgba); ?>;
+    background-image: linear-gradient(<?php echo esc_attr($background_color_rgba); ?>, <?php echo esc_attr($background_color_rgba); ?>), url('<?php echo esc_url($background_image); ?>');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;

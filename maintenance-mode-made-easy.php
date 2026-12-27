@@ -113,6 +113,11 @@ class Maintenance_Mode_Made_Easy
     );
 
     add_option('maintenance_mode_settings_polyplugins', $default_options);
+
+    $plugin_data = get_file_data(__FILE__, array('Version' => 'Version'), false);
+
+    add_option('mmme_version_polyplugins', $plugin_data['Version']);
+    add_option('mmme_notice_dismissed_polyplugins', 1);
   }
     
   /**

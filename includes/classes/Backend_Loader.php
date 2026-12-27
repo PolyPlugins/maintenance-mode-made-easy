@@ -4,6 +4,7 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy;
 
 use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Admin;
 use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Enqueue;
+use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Notices;
 
 if (!defined('ABSPATH')) exit;
 
@@ -41,6 +42,7 @@ class Backend_Loader {
   public function init() {
     $this->load_enqueue();
     $this->load_admin();
+    $this->load_notices();
   }
   
   /**
@@ -61,6 +63,16 @@ class Backend_Loader {
   public function load_admin() {
     $admin = new Admin($this->plugin, $this->version);
     $admin->init();
+  }
+
+  /**
+   * Load Notices
+   *
+   * @return void
+   */
+  public function load_notices() {
+    $notices = new Notices($this->plugin, $this->version);
+    $notices->init();
   }
 
 }

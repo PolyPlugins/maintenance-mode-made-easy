@@ -27,7 +27,7 @@ if (!defined('ABSPATH')) die;
       /* Apply text color to links */
       .social-icons a,
       .footer-content a {
-        color: <?php echo $color; ?>;
+        color: <?php echo esc_attr($color); ?>;
       }
     </style>
   </head>

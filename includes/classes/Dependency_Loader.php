@@ -38,6 +38,7 @@ class Dependency_Loader {
   public function init() {
     $this->load_frontend();
     $this->load_backend();
+    $this->load_updater();
   }
   
   /**
@@ -58,6 +59,16 @@ class Dependency_Loader {
   public function load_backend() {
     $backend_loader = new Backend_Loader($this->plugin, $this->version);
     $backend_loader->init();
+  }
+
+  /**
+   * Load Updater
+   *
+   * @return void
+   */
+  public function load_updater() {
+    $updater = new Updater($this->plugin, $this->version);
+    $updater->init();
   }
 
 }

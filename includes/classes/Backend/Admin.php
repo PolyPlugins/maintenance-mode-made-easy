@@ -207,7 +207,7 @@ class Admin {
           <div class="mmme-settings__workspace">
             <div class="mmme-settings__header">
               <div class="mmme-settings__logo">
-                <img class="mmme-settings__logo-img" src="<?php echo esc_url(plugins_url('/assets/img/icon.png', $this->plugin)); ?>" alt="<?php esc_attr_e('Maintenance Mode Made Easy', 'maintenance-mode-made-easy'); ?>" width="48" height="48" />
+                <img class="mmme-settings__logo-img" src="<?php echo esc_url(plugins_url('/assets/img/logo.png', $this->plugin)); ?>" alt="<?php esc_attr_e('Maintenance Mode Made Easy', 'maintenance-mode-made-easy'); ?>" width="150" height="50" />
                 <img class="mmme-settings__logo-icon" src="<?php echo esc_url(plugins_url('/assets/img/icon.png', $this->plugin)); ?>" alt="" width="48" height="48" />
               </div>
               <div class="mmme-settings__heading">
@@ -563,10 +563,7 @@ class Admin {
     ?>
     <aside class="mmme-cta">
       <div class="mmme-cta__brand">
-        <div class="mmme-cta__brand-top">
-          <img class="mmme-cta__logo" src="<?php echo esc_url(plugins_url('/assets/img/logo.png', $this->plugin)); ?>" alt="<?php esc_attr_e('Poly Plugins', 'maintenance-mode-made-easy'); ?>" width="60" />
-        </div>
-        <h2 class="mmme-cta__title"><?php esc_html_e('Need Custom WordPress Work?', 'maintenance-mode-made-easy'); ?></h2>
+        <h2 class="mmme-cta__title"><?php esc_html_e('Need WordPress Work?', 'maintenance-mode-made-easy'); ?></h2>
         <p class="mmme-cta__desc"><?php esc_html_e('Poly Plugins builds WordPress and WooCommerce plugins and can help with custom development, setup, and support.', 'maintenance-mode-made-easy'); ?></p>
       </div>
       <div class="mmme-cta__body">
@@ -614,7 +611,7 @@ class Admin {
             </a>
           </div>
           <div class="mmme-plugins__slide">
-            <img class="mmme-plugins__icon" src="<?php echo esc_url(plugins_url('/assets/img/plugins/speedy-search.png', $this->plugin)); ?>" alt="" width="72" height="72" />
+            <img class="mmme-plugins__icon" src="<?php echo esc_url(plugins_url('/assets/img/plugins/snappy-search.png', $this->plugin)); ?>" alt="" width="72" height="72" />
             <h3 class="mmme-plugins__name"><?php esc_html_e('Snappy Search', 'maintenance-mode-made-easy'); ?></h3>
             <p class="mmme-plugins__summary"><?php esc_html_e('A fast, lightweight search plugin powered by TNTSearch, indexing posts for near instant, accurate results.', 'maintenance-mode-made-easy'); ?></p>
             <ul class="mmme-cta__benefits">
