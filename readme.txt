@@ -22,7 +22,7 @@ Easily manage your site’s maintenance mode with Maintenance Mode Made Easy, a 
 * Add contact icons for users to reach you during maintenance.
 * Add social icons with links to your social media pages.
 * Select additional roles that can bypass maintenance mode.
-* Track maintenance page visits seamlessly with built-in Google Analytics & Matomo integration, which also checks for the [Complianz](https://wordpress.org/plugins/complianz-gdpr/) "cmplz_statistics" cookie before tracking.
+* Track maintenance page visits seamlessly with built-in Google Analytics & Matomo integration, which checks statistics consent through [WP Consent API](https://wordpress.org/plugins/wp-consent-api/) or [Complianz](https://wordpress.org/plugins/complianz-gdpr/) before tracking.
 * Blocks new **WooCommerce** or **Easy Digital Downloads** during maintenance mode to prevent additional orders from being processed via AJAX.
 * Build your own from the ground up maintenance page by creating a new maintenance.php in your active theme folder and selecting the "Custom" template in the settings.
 * If Privacy Policy is defined in /wp-admin/options-privacy.php it will allow users to access this page when the site is in maintenance mode.
@@ -34,7 +34,7 @@ We are not lawyers and always recommend doing your own compliance research into 
 
 This plugin uses Bootstrap, Bootstrap Icons, and the Inter font. These libraries are loaded locally to be compliant with data protection regulations.
 
-This plugin has the capability to use Google Analytics and Matomo. If you enable this option, please make sure you are in compliance with data processing regulations. We currently have checks for the [Complianz](https://wordpress.org/plugins/complianz-gdpr/) "cmplz_statistics" cookie before tracking, but if you do not use Complianz you will need to build your own integration out. You can also put in a [feature request](https://www.polyplugins.com/contact/) for the compliance plugin you use, and we'll look into integrating it.
+This plugin has the capability to use Google Analytics and Matomo. If you enable this option, please make sure you are in compliance with data processing regulations. Tracking waits for statistics consent from [WP Consent API](https://wordpress.org/plugins/wp-consent-api/), which works with [Complianz](https://wordpress.org/plugins/complianz-gdpr/) and other consent plugins that support it. If WP Consent API is not installed, tracking can still wait for Complianz statistics consent. If neither plugin is installed, tracking stays off unless you bypass the consent check.
 
 This plugin collects and stores certain data on your server to ensure proper functionality. This includes:
 

@@ -36,9 +36,28 @@ class Dependency_Loader {
    * @return void
    */
   public function init() {
+    $this->register_consent_api();
     $this->load_frontend();
     $this->load_backend();
     $this->load_updater();
+  }
+
+  /**
+   * Register this plugin with WP Consent API.
+   *
+   * @return void
+   */
+  public function register_consent_api() {
+    add_filter('wp_consent_api_registered_' . plugin_basename($this->plugin), array($this, 'consent_api_registered'));
+  }
+
+  /**
+   * Mark this plugin as WP Consent API compatible.
+   *
+   * @return bool
+   */
+  public function consent_api_registered() {
+    return true;
   }
   
   /**

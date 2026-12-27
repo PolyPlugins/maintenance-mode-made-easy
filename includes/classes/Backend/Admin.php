@@ -194,7 +194,7 @@ class Admin {
     $bypass_pages = is_array($bypass_pages) ? $bypass_pages : array();
     $background_image = Utils::get_option('background_image');
     $opacity = Utils::get_option('background_color_opacity');
-    $complianz_missing = !class_exists('COMPLIANZ');
+    $consent_plugin_missing = !Utils::has_consent_plugin();
     $preview_url = wp_nonce_url(add_query_arg('mmme_preview', '1', home_url('/')), 'mmme_preview');
   ?>
     <div class="wrap mmme-settings">
@@ -371,22 +371,27 @@ class Admin {
                     </article>
                     <article class="mmme-general__card mmme-analytics-google">
                       <h3 class="mmme-general__card-title"><?php esc_html_e('Google Analytics Tracking ID', 'maintenance-mode-made-easy'); ?></h3>
-                      <input type="text" name="maintenance_mode_settings_polyplugins[ga_tracking_id]" id="ga_tracking_id" placeholder="G-XXXXXXXXXX" value="<?php echo esc_attr(Utils::get_option('ga_tracking_id')); ?>"<?php echo $complianz_missing ? ' disabled' : ''; ?> />
+                      <input type="text" name="maintenance_mode_settings_polyplugins[ga_tracking_id]" id="ga_tracking_id" placeholder="G-XXXXXXXXXX" value="<?php echo esc_attr(Utils::get_option('ga_tracking_id')); ?>"<?php echo $consent_plugin_missing ? ' disabled' : ''; ?> />
                       <p class="mmme-general__help"><?php esc_html_e('Before enabling, make sure you are in compliance with data protection regulations.', 'maintenance-mode-made-easy'); ?></p>
                     </article>
                     <article class="mmme-general__card mmme-analytics-matomo">
                       <h3 class="mmme-general__card-title"><?php esc_html_e('Matomo URL', 'maintenance-mode-made-easy'); ?></h3>
-                      <input type="text" name="maintenance_mode_settings_polyplugins[matomo_url]" id="matomo_url" placeholder="https://xxxxxxx.matomo.cloud/" value="<?php echo esc_attr(Utils::get_option('matomo_url')); ?>"<?php echo $complianz_missing ? ' disabled' : ''; ?> />
+                      <input type="text" name="maintenance_mode_settings_polyplugins[matomo_url]" id="matomo_url" placeholder="https://xxxxxxx.matomo.cloud/" value="<?php echo esc_attr(Utils::get_option('matomo_url')); ?>"<?php echo $consent_plugin_missing ? ' disabled' : ''; ?> />
                       <p class="mmme-general__help"><?php esc_html_e('Before enabling, make sure you are in compliance with data protection regulations.', 'maintenance-mode-made-easy'); ?></p>
                     </article>
-                    <?php if ($complianz_missing) { ?>
+                    <?php if ($consent_plugin_missing) { ?>
                       <article class="mmme-general__card mmme-analytics-gdpr">
-                        <div class="mmme-gdpr">
-                          <strong><?php esc_html_e('For analytics tracking, we currently check for user consent using', 'maintenance-mode-made-easy'); ?> <a href="https://wordpress.org/plugins/complianz-gdpr/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Complianz', 'maintenance-mode-made-easy'); ?></a>, <?php esc_html_e('which is not currently installed.', 'maintenance-mode-made-easy'); ?></strong>
-                          <p><?php esc_html_e('If you use another consent plugin, please', 'maintenance-mode-made-easy'); ?> <a href="https://www.polyplugins.com/contact/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('let us know', 'maintenance-mode-made-easy'); ?></a> <?php esc_html_e("and we'll look into integrating it.", 'maintenance-mode-made-easy'); ?></p>
-                          <label class="mmme-gdpr__bypass" for="gdpr_bypass">
+                        <div class="mmme-general__card-head">
+                          <div>
+                            <h3 class="mmme-general__card-title"><?php esc_html_e('Bypass Consent', 'maintenance-mode-made-easy'); ?></h3>
+                            <p class="mmme-general__help"><?php esc_html_e('Analytics tracking relies on the', 'maintenance-mode-made-easy'); ?> <a href="https://wordpress.org/plugins/wp-consent-api/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('WP Consent API', 'maintenance-mode-made-easy'); ?></a>, <?php esc_html_e('which is not currently installed.', 'maintenance-mode-made-easy'); ?></p>
+                            <p class="mmme-general__help"><?php esc_html_e('WP Consent API integrates with Complianz and other compatible consent management plugins.', 'maintenance-mode-made-easy'); ?></p>
+                            <p class="mmme-general__help"><strong><?php esc_html_e('Warning: Enabling this option allows analytics tracking without visitor consent and may violate applicable privacy laws. Proceed at your own risk.', 'maintenance-mode-made-easy'); ?></strong></p>
+                          </div>
+                          <label class="mmme-toggle" for="gdpr_bypass">
                             <input type="checkbox" name="maintenance_mode_settings_polyplugins[gdpr_bypass]" id="gdpr_bypass" <?php checked(1, Utils::get_option('gdpr_bypass'), true); ?> />
-                            <?php esc_html_e('Bypass at your own risk', 'maintenance-mode-made-easy'); ?>
+                            <span class="mmme-toggle__switch" aria-hidden="true"></span>
+                            <span class="screen-reader-text"><?php esc_html_e('Bypass Consent', 'maintenance-mode-made-easy'); ?></span>
                           </label>
                         </div>
                       </article>

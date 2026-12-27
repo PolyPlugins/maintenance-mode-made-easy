@@ -429,29 +429,6 @@ body.settings_page_maintenance-mode-made-easy .error:not(.settings-error) {
   display: none;
 }
 
-.mmme-gdpr {
-  padding: 16px;
-  border-radius: 8px;
-  background: #d63638;
-  color: #fff;
-}
-
-.mmme-gdpr a {
-  color: #fff;
-}
-
-.mmme-gdpr p {
-  margin: 12px 0;
-}
-
-.mmme-gdpr__bypass {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  margin-top: 16px;
-}
-
 .mmme-general__card {
   margin: 0 0 12px;
   padding: 16px;
@@ -480,6 +457,21 @@ body.settings_page_maintenance-mode-made-easy .error:not(.settings-error) {
   color: #646970;
   font-size: 13px;
   line-height: 1.45;
+}
+
+.mmme-analytics-gdpr {
+  border-color: #d63638;
+  background: #d63638;
+}
+
+.mmme-analytics-gdpr .mmme-general__card-title,
+.mmme-analytics-gdpr .mmme-general__help,
+.mmme-analytics-gdpr .mmme-general__help a {
+  color: #fff;
+}
+
+.mmme-analytics-gdpr .mmme-general__help strong {
+  font-weight: 700;
 }
 
 .mmme-cta-stack {

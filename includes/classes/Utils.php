@@ -35,6 +35,37 @@ class Utils {
   }
 
   /**
+   * Check if a supported consent plugin is available.
+   *
+   * @return bool
+   */
+  public static function has_consent_plugin()
+  {
+    return function_exists('wp_has_consent') || class_exists('COMPLIANZ');
+  }
+
+  /**
+   * Check if the visitor has given statistics consent.
+   *
+   * @return bool
+   */
+  public static function has_statistics_consent()
+  {
+    if (function_exists('wp_has_consent')) {
+      return wp_has_consent('statistics');
+    }
+
+    // Keep the old Complianz cookie check for sites that have not installed WP Consent API yet.
+    if (class_exists('COMPLIANZ')) {
+      $statistics_consent = isset($_COOKIE['cmplz_statistics']) ? sanitize_text_field(wp_unslash($_COOKIE['cmplz_statistics'])) : '';
+
+      return 'allow' === $statistics_consent;
+    }
+
+    return false;
+  }
+
+  /**
    * Toggle maintenance mode
    *
    * @return void
