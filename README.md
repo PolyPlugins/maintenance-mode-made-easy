@@ -55,6 +55,8 @@ This plugin collects and stores certain data on your server to ensure proper fun
 ### 1.1.0
 * Added: Preview button in settings
 * Added: Support for [WP Consent API](https://wordpress.org/plugins/wp-consent-api/)
+* Added: Setting for users with specific IP addresses to bypass maintenance mode
+* Added: Setting for specific pages to bypass maintenance mode
 * Added: Settings for blocking various APIs
 * Added: Setting to block EDD checkout during maintenance
 
