@@ -73,7 +73,7 @@ class Utils {
   public static function toggle_maintenance_mode()
   {
     // If user isn't admin don't allow them to toggle maintenance mode
-    if (!self::can_bypass_maintenance()) {
+    if (!current_user_can('manage_options')) {
       return;
     }
 
@@ -92,6 +92,10 @@ class Utils {
    * @return bool True if user can bypass, false otherwise
    */
   public static function can_bypass_maintenance() {
+    if (self::is_allowed_ip()) {
+      return true;
+    }
+
     // If user is not logged in, they can't bypass
     if (!is_user_logged_in()) {
       return false;
@@ -121,6 +125,42 @@ class Utils {
     }
 
     return false;
+  }
+
+  /**
+   * Check if the current visitor IP is on the bypass list.
+   *
+   * @return bool
+   */
+  public static function is_allowed_ip() {
+    $allowed_ips = self::get_option('bypass_ips');
+
+    if (!is_array($allowed_ips) || empty($allowed_ips)) {
+      return false;
+    }
+
+    $visitor_ip = self::get_visitor_ip();
+
+    if (!$visitor_ip) {
+      return false;
+    }
+
+    return in_array($visitor_ip, $allowed_ips, true);
+  }
+
+  /**
+   * Get the visitor IP from the direct connection address.
+   *
+   * @return string
+   */
+  public static function get_visitor_ip() {
+    $visitor_ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
+
+    if (!filter_var($visitor_ip, FILTER_VALIDATE_IP)) {
+      return '';
+    }
+
+    return $visitor_ip;
   }
 
   /**

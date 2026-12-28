@@ -71,20 +71,22 @@ class Admin {
 
     $wp_admin_bar->add_node($menu_args);
 
-    $toggle_submenu_args = array(
-      'id'     => 'toggle_maintenance_mode',
-      'title'  => $is_maintenance_enabled ? 'Disable' : 'Enable',
-      'href'   => add_query_arg(
-        array(
-          'toggle_maintenance_mode' => '1',
-          'nonce'                   => wp_create_nonce('toggle-maintenance-mode-nonce'),
+    if (current_user_can('manage_options')) {
+      $toggle_submenu_args = array(
+        'id'     => 'toggle_maintenance_mode',
+        'title'  => $is_maintenance_enabled ? 'Disable' : 'Enable',
+        'href'   => add_query_arg(
+          array(
+            'toggle_maintenance_mode' => '1',
+            'nonce'                   => wp_create_nonce('toggle-maintenance-mode-nonce'),
+          ),
+          admin_url()
         ),
-        admin_url()
-      ),
-      'parent' => 'maintenance_mode',
-    );
+        'parent' => 'maintenance_mode',
+      );
 
-    $wp_admin_bar->add_node($toggle_submenu_args);
+      $wp_admin_bar->add_node($toggle_submenu_args);
+    }
 
     $settings_submenu_args = array(
       'id'     => 'maintenance_mode_settings',
@@ -206,6 +208,8 @@ class Admin {
     $analytics = Utils::get_option('analytics') ? Utils::get_option('analytics') : 'disabled';
     $roles     = wp_roles()->get_names();
     $selected_roles = Utils::get_option('bypass_roles') ?: array();
+    $bypass_ips = Utils::get_option('bypass_ips');
+    $bypass_ips = is_array($bypass_ips) ? $bypass_ips : array();
     $bypass_pages = Utils::get_option('bypass_pages');
     $bypass_pages = is_array($bypass_pages) ? $bypass_pages : array();
     $background_image = Utils::get_option('background_image');
@@ -367,6 +371,11 @@ class Admin {
                         <?php endforeach; ?>
                       </select>
                       <p class="mmme-general__help"><?php esc_html_e('Administrator is always bypassed. Hold Ctrl or Command to select more than one role.', 'maintenance-mode-made-easy'); ?></p>
+                    </article>
+                    <article class="mmme-general__card">
+                      <h3 class="mmme-general__card-title"><?php esc_html_e('IP Addresses', 'maintenance-mode-made-easy'); ?></h3>
+                      <textarea name="maintenance_mode_settings_polyplugins[bypass_ips]" id="bypass_ips" rows="6"><?php echo esc_textarea(implode("\n", $bypass_ips)); ?></textarea>
+                      <p class="mmme-general__help"><?php esc_html_e('Add one IP address per line to let that visitor bypass maintenance mode.', 'maintenance-mode-made-easy'); ?></p>
                     </article>
                     <article class="mmme-general__card">
                       <h3 class="mmme-general__card-title"><?php esc_html_e('Pages', 'maintenance-mode-made-easy'); ?></h3>
@@ -833,6 +842,24 @@ class Admin {
       $sanitary_values['bypass_roles'] = $roles;
     } else {
       $sanitary_values['bypass_roles'] = array('administrator');
+    }
+
+    $sanitary_values['bypass_ips'] = array();
+
+    if (isset($input['bypass_ips'])) {
+      $bypass_ips = $input['bypass_ips'];
+
+      if (!is_array($bypass_ips)) {
+        $bypass_ips = preg_split('/\r\n|\r|\n/', $bypass_ips);
+      }
+
+      foreach ($bypass_ips as $bypass_ip) {
+        $bypass_ip = sanitize_text_field($bypass_ip);
+
+        if ($bypass_ip && filter_var($bypass_ip, FILTER_VALIDATE_IP) && !in_array($bypass_ip, $sanitary_values['bypass_ips'], true)) {
+          $sanitary_values['bypass_ips'][] = $bypass_ip;
+        }
+      }
     }
 
     $sanitary_values['bypass_pages'] = array();

@@ -77,7 +77,7 @@ class UI {
    */
   public function maintenance_mode_check()
   {
-    if (isset($_GET['toggle_maintenance_mode']) && Utils::can_bypass_maintenance()) {
+    if (isset($_GET['toggle_maintenance_mode']) && current_user_can('manage_options')) {
       $nonce = isset($_GET['nonce']) ? sanitize_text_field(wp_unslash($_GET['nonce'])) : '';
 
       if (wp_verify_nonce($nonce, 'toggle-maintenance-mode-nonce')) {

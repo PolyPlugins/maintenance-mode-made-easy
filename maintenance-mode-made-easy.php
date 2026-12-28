@@ -85,6 +85,7 @@ class Maintenance_Mode_Made_Easy
       'block_xmlrpc'             => false,
       'block_yoast_sitemaps'     => false,
       'bypass_roles'             => array('administrator'),
+      'bypass_ips'               => array(),
       'bypass_pages'             => array(),
       'excluded_urls'            => array(),
       'template'                 => 'default',
