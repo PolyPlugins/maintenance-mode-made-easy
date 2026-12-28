@@ -1,0 +1,48 @@
+.notice.maintenance-mode-made-easy,
+.notice.maintenance-mode-made-easy.is-dismissible {
+  background-color: #000;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  padding: 15px;
+}
+
+.notice.maintenance-mode-made-easy h2,
+.notice.maintenance-mode-made-easy p {
+  color: #fff;
+}
+
+.notice.maintenance-mode-made-easy h2 {
+  margin: 0 0 15px;
+  padding: 0;
+}
+
+.notice.maintenance-mode-made-easy p {
+  margin: 0 0 15px;
+}
+
+.notice.maintenance-mode-made-easy p:last-of-type {
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.notice.maintenance-mode-made-easy .button,
+.notice.maintenance-mode-made-easy .button:focus {
+  background: #47bea4;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.notice.maintenance-mode-made-easy .button:hover {
+  background: #3ca28b;
+  border: 0;
+  color: #fff;
+}
+
+.notice.maintenance-mode-made-easy .notice-dismiss::before,
+.notice.maintenance-mode-made-easy .notice-dismiss:hover::before,
+.notice.maintenance-mode-made-easy .notice-dismiss:active::before,
+.notice.maintenance-mode-made-easy .notice-dismiss:focus::before {
+  color: #fff;
+}

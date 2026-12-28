@@ -4,6 +4,8 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy\Backend;
 
 use PolyPlugins\Maintenance_Mode_Made_Easy\Utils;
 
+if (!defined('ABSPATH')) exit;
+
 class Enqueue {
 
   /**
@@ -42,28 +44,42 @@ class Enqueue {
   /**
    * Enqueue scripts and styles
    *
+   * @param string $hook_suffix The current admin page hook.
    * @return void
    */
   public function enqueue($hook_suffix) {
-    if ($hook_suffix === 'settings_page_maintenance-mode-made-easy') {
-      $this->enqueue_styles();
+    $is_settings = ($hook_suffix === 'settings_page_maintenance-mode-made-easy');
+    $is_plugins  = ($hook_suffix === 'plugins.php');
+
+    if ($is_settings || $is_plugins) {
+      wp_enqueue_style('maintenance-mode-settings', plugins_url('/assets/css/backend/settings.css', $this->plugin), array(), $this->version);
+    }
+
+    if ($is_settings) {
       $this->enqueue_scripts();
       $this->enqueue_wordpress();
     }
 
     $this->maybe_enqueue_top_bar();
+    $this->enqueue_dismiss_notices();
   }
-  
+
   /**
-   * Enqueue styles
+   * Enqueue upgrade notice assets
    *
    * @return void
    */
-  private function enqueue_styles() {
-    wp_enqueue_style('bootstrap', plugins_url('/css/backend/bootstrap-wrapper.min.css', $this->plugin), array(), $this->version);
-    wp_enqueue_style('bootstrap-icons', plugins_url('/css/bootstrap-icons.min.css', $this->plugin), array(), $this->version);
-    wp_enqueue_style('select2', plugins_url('/css/backend/select2.min.css', $this->plugin), array(), $this->version);
-    wp_enqueue_style('maintenance-mode-settings', plugins_url('/css/backend/settings.css', $this->plugin), array('select2'), $this->version);
+  private function enqueue_dismiss_notices() {
+    wp_enqueue_style('maintenance-mode-notices', plugins_url('/assets/css/backend/notices.css', $this->plugin), array(), $this->version);
+    wp_enqueue_script('maintenance-mode-dismiss-notices', plugins_url('/assets/js/backend/dismiss-notices.js', $this->plugin), array('jquery'), $this->version, true);
+    wp_localize_script(
+      'maintenance-mode-dismiss-notices',
+      'mmme_dismiss_object',
+      array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce'    => wp_create_nonce('mmme_dismiss_notice_nonce')
+      )
+    );
   }
   
   /**
@@ -72,10 +88,8 @@ class Enqueue {
    * @return void
    */
   private function enqueue_scripts() {
-    wp_enqueue_script('maintenance-mode-settings', plugins_url('/js/backend/settings.js', $this->plugin), array('jquery', 'wp-color-picker', 'wp-i18n'), $this->version, true);
+    wp_enqueue_script('maintenance-mode-settings', plugins_url('/assets/js/backend/settings.js', $this->plugin), array('jquery', 'wp-color-picker', 'wp-i18n'), $this->version, true);
     wp_set_script_translations('maintenance-mode-settings', 'maintenance-mode-made-easy', plugin_dir_path($this->plugin) . '/languages/');
-    wp_enqueue_script('bootstrap', plugins_url('/js/bootstrap.min.js', $this->plugin), array('jquery', 'wp-color-picker'), $this->version, true);
-    wp_enqueue_script('select2', plugins_url('/js/backend/select2.min.js', $this->plugin), array('jquery'), $this->version, true);
   }
   
   /**
@@ -87,7 +101,6 @@ class Enqueue {
     wp_enqueue_media();
     wp_enqueue_editor();
     wp_enqueue_style('wp-color-picker');
-    wp_enqueue_style('wp-components');
   }
   
   /**
@@ -97,7 +110,7 @@ class Enqueue {
    */
   private function maybe_enqueue_top_bar() {
     if (Utils::is_maintenance_enabled()) {
-      wp_enqueue_style('maintenance-mode-top-bar', plugins_url('/css/backend/top-bar.css', $this->plugin), array(), $this->version);
+      wp_enqueue_style('maintenance-mode-top-bar', plugins_url('/assets/css/backend/top-bar.css', $this->plugin), array(), $this->version);
     }
   }
 

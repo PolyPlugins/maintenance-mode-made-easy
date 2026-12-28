@@ -4,6 +4,8 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy\Frontend;
 
 use PolyPlugins\Maintenance_Mode_Made_Easy\Utils;
 
+if (!defined('ABSPATH')) exit;
+
 class Enqueue {
 
   /**
@@ -75,7 +77,7 @@ class Enqueue {
    */
   private function maybe_enqueue_top_bar() {
     if (Utils::is_maintenance_enabled() && Utils::can_bypass_maintenance()) {
-      wp_enqueue_style('maintenance-mode-top-bar', plugins_url('/css/backend/top-bar.css', $this->plugin), array(), $this->version);
+      wp_enqueue_style('maintenance-mode-top-bar', plugins_url('/assets/css/backend/top-bar.css', $this->plugin), array(), $this->version);
     }
   }
   

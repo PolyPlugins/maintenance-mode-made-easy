@@ -4,6 +4,9 @@ namespace PolyPlugins\Maintenance_Mode_Made_Easy;
 
 use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Admin;
 use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Enqueue;
+use PolyPlugins\Maintenance_Mode_Made_Easy\Backend\Notices;
+
+if (!defined('ABSPATH')) exit;
 
 class Backend_Loader {
 
@@ -20,23 +23,15 @@ class Backend_Loader {
 	 * @var   string $version The current version of this plugin.
 	 */
 	private $version;
-
-  /**
-   * The URL to the plugin directory.
-   *
-   * @var string $plugin_dir_url URL to the plugin directory.
-   */
-	private $plugin_dir_url;
   
   /**
    * __construct
    *
    * @return void
    */
-  public function __construct($plugin, $version, $plugin_dir_url) {
-    $this->plugin         = $plugin;
-    $this->version        = $version;
-    $this->plugin_dir_url = $plugin_dir_url;
+  public function __construct($plugin, $version) {
+    $this->plugin  = $plugin;
+    $this->version = $version;
   }
   
   /**
@@ -47,6 +42,7 @@ class Backend_Loader {
   public function init() {
     $this->load_enqueue();
     $this->load_admin();
+    $this->load_notices();
   }
   
   /**
@@ -65,8 +61,18 @@ class Backend_Loader {
    * @return void
    */
   public function load_admin() {
-    $admin = new Admin($this->plugin, $this->version, $this->plugin_dir_url);
+    $admin = new Admin($this->plugin, $this->version);
     $admin->init();
+  }
+
+  /**
+   * Load Notices
+   *
+   * @return void
+   */
+  public function load_notices() {
+    $notices = new Notices($this->plugin, $this->version);
+    $notices->init();
   }
 
 }

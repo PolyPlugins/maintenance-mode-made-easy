@@ -2,6 +2,8 @@
 
 namespace PolyPlugins\Maintenance_Mode_Made_Easy;
 
+if (!defined('ABSPATH')) exit;
+
 class Dependency_Loader {
 
   /**
@@ -17,23 +19,15 @@ class Dependency_Loader {
 	 * @var   string $version The current version of this plugin.
 	 */
 	private $version;
-
-  /**
-   * The URL to the plugin directory.
-   *
-   * @var string $plugin_dir_url URL to the plugin directory.
-   */
-	private $plugin_dir_url;
   
   /**
    * __construct
    *
    * @return void
    */
-  public function __construct($plugin, $version, $plugin_dir_url) {
-    $this->plugin         = $plugin;
-    $this->version        = $version;
-    $this->plugin_dir_url = $plugin_dir_url;
+  public function __construct($plugin, $version) {
+    $this->plugin  = $plugin;
+    $this->version = $version;
   }
   
   /**
@@ -42,8 +36,28 @@ class Dependency_Loader {
    * @return void
    */
   public function init() {
+    $this->register_consent_api();
     $this->load_frontend();
     $this->load_backend();
+    $this->load_updater();
+  }
+
+  /**
+   * Register this plugin with WP Consent API.
+   *
+   * @return void
+   */
+  public function register_consent_api() {
+    add_filter('wp_consent_api_registered_' . plugin_basename($this->plugin), array($this, 'consent_api_registered'));
+  }
+
+  /**
+   * Mark this plugin as WP Consent API compatible.
+   *
+   * @return bool
+   */
+  public function consent_api_registered() {
+    return true;
   }
   
   /**
@@ -52,7 +66,7 @@ class Dependency_Loader {
    * @return void
    */
   public function load_frontend() {
-    $frontend_loader = new Frontend_Loader($this->plugin, $this->version, $this->plugin_dir_url);
+    $frontend_loader = new Frontend_Loader($this->plugin, $this->version);
     $frontend_loader->init();
   }
   
@@ -62,8 +76,18 @@ class Dependency_Loader {
    * @return void
    */
   public function load_backend() {
-    $backend_loader = new Backend_Loader($this->plugin, $this->version, $this->plugin_dir_url);
+    $backend_loader = new Backend_Loader($this->plugin, $this->version);
     $backend_loader->init();
+  }
+
+  /**
+   * Load Updater
+   *
+   * @return void
+   */
+  public function load_updater() {
+    $updater = new Updater($this->plugin, $this->version);
+    $updater->init();
   }
 
 }
